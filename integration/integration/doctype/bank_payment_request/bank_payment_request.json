@@ -1,0 +1,245 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:request_id",
+ "creation": "2026-08-11 14:39:48.649467",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "request_details_section",
+  "request_id",
+  "erp_site",
+  "erp_doctype",
+  "erp_document_name",
+  "payment_details_section",
+  "amount",
+  "currency",
+  "source_account",
+  "beneficiary_account",
+  "mode_of_payment",
+  "otp_section_section",
+  "otp_status",
+  "otp_generated_at",
+  "otp_expires_at",
+  "otp_verified_at",
+  "otp_attempts",
+  "otp_used",
+  "otp_hash",
+  "payment_status_section",
+  "payment_status",
+  "bank_response_section",
+  "bank_request_id",
+  "bank_transaction_id",
+  "bank_response_code",
+  "bank_response_message",
+  "section_break_yshu",
+  "processed_at",
+  "response_timestamp"
+ ],
+ "fields": [
+  {
+   "fieldname": "request_details_section",
+   "fieldtype": "Section Break",
+   "label": "Request Details"
+  },
+  {
+   "fieldname": "request_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Request ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "erp_site",
+   "fieldtype": "Data",
+   "label": "ERP Site",
+   "reqd": 1
+  },
+  {
+   "default": "Purchase Invoice",
+   "fieldname": "erp_doctype",
+   "fieldtype": "Data",
+   "label": "ERP Doctype",
+   "reqd": 1
+  },
+  {
+   "fieldname": "erp_document_name",
+   "fieldtype": "Data",
+   "label": "ERP Document Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_details_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Details"
+  },
+  {
+   "default": "INR",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "beneficiary_account",
+   "fieldtype": "Data",
+   "label": "Beneficiary Account"
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Select",
+   "label": "Mode of Payment",
+   "options": "NEFT\nRTGS\nIMPS\nUPI",
+   "reqd": 1
+  },
+  {
+   "fieldname": "otp_section_section",
+   "fieldtype": "Section Break",
+   "label": "OTP Section"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "otp_status",
+   "fieldtype": "Select",
+   "label": "OTP Status",
+   "options": "Pending\nVerified\nFailed\nExpired",
+   "reqd": 1
+  },
+  {
+   "fieldname": "otp_generated_at",
+   "fieldtype": "Datetime",
+   "label": "OTP Generated At"
+  },
+  {
+   "fieldname": "otp_verified_at",
+   "fieldtype": "Datetime",
+   "label": "OTP Verified At"
+  },
+  {
+   "fieldname": "payment_status_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Status"
+  },
+  {
+   "default": "Initiated",
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "Initiated\nOTP Pending\nOTP Verified\nProcessing\nCompleted\nPending\nFailed\nRejected\nError",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_response_section",
+   "fieldtype": "Section Break",
+   "label": "Bank Response"
+  },
+  {
+   "fieldname": "bank_request_id",
+   "fieldtype": "Data",
+   "label": "Bank Request ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bank_transaction_id",
+   "fieldtype": "Data",
+   "label": "Bank Transaction ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bank_response_code",
+   "fieldtype": "Data",
+   "label": "Bank Response Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bank_response_message",
+   "fieldtype": "Small Text",
+   "label": "Bank Response Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_yshu",
+   "fieldtype": "Section Break",
+   "label": "Timestamp"
+  },
+  {
+   "fieldname": "processed_at",
+   "fieldtype": "Datetime",
+   "label": "Processed at",
+   "read_only": 1
+  },
+  {
+   "fieldname": "response_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Response Timestamp",
+   "read_only": 1
+  },
+  {
+   "default": "INR",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "otp_attempts",
+   "fieldtype": "Int",
+   "label": "OTP Attempts",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "otp_used",
+   "fieldtype": "Check",
+   "label": "OTP Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "otp_hash",
+   "fieldtype": "Data",
+   "label": "OTP Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "otp_expires_at",
+   "fieldtype": "Datetime",
+   "label": "OTP Expires At"
+  },
+  {
+   "fieldname": "source_account",
+   "fieldtype": "Data",
+   "label": "Source Account"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-15 19:50:10.609040",
+ "modified_by": "Administrator",
+ "module": "Integration",
+ "name": "Bank Payment Request",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
