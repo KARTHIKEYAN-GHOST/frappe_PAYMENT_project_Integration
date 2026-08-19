@@ -69,7 +69,7 @@ def validate_payment_otp(payment_request, entered_otp):
 
     if now_datetime() > payment_request.otp_expires_at:
         payment_request.otp_status = "Expired"
-        payment_request.payment_status = "Rejected"
+        payment_request.payment_status = "Expired"
         payment_request.save(ignore_permissions=True)
 
         frappe.throw("OTP has expired.")

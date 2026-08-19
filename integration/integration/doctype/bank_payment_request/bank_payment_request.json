@@ -48,6 +48,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Request ID",
+   "read_only": 1,
    "reqd": 1,
    "unique": 1
   },
@@ -55,6 +56,7 @@
    "fieldname": "erp_site",
    "fieldtype": "Data",
    "label": "ERP Site",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -62,12 +64,14 @@
    "fieldname": "erp_doctype",
    "fieldtype": "Data",
    "label": "ERP Doctype",
+   "read_only": 1,
    "reqd": 1
   },
   {
    "fieldname": "erp_document_name",
    "fieldtype": "Data",
    "label": "ERP Document Name",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -81,18 +85,21 @@
    "fieldtype": "Currency",
    "label": "Amount",
    "precision": "2",
+   "read_only": 1,
    "reqd": 1
   },
   {
    "fieldname": "beneficiary_account",
    "fieldtype": "Data",
-   "label": "Beneficiary Account"
+   "label": "Beneficiary Account",
+   "read_only": 1
   },
   {
    "fieldname": "mode_of_payment",
    "fieldtype": "Select",
    "label": "Mode of Payment",
    "options": "NEFT\nRTGS\nIMPS\nUPI",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -104,19 +111,23 @@
    "default": "Pending",
    "fieldname": "otp_status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "OTP Status",
    "options": "Pending\nVerified\nFailed\nExpired",
+   "read_only": 1,
    "reqd": 1
   },
   {
    "fieldname": "otp_generated_at",
    "fieldtype": "Datetime",
-   "label": "OTP Generated At"
+   "label": "OTP Generated At",
+   "read_only": 1
   },
   {
    "fieldname": "otp_verified_at",
    "fieldtype": "Datetime",
-   "label": "OTP Verified At"
+   "label": "OTP Verified At",
+   "read_only": 1
   },
   {
    "fieldname": "payment_status_section",
@@ -127,8 +138,10 @@
    "default": "Initiated",
    "fieldname": "payment_status",
    "fieldtype": "Select",
+   "in_standard_filter": 1,
    "label": "Payment Status",
    "options": "Initiated\nOTP Pending\nOTP Verified\nProcessing\nCompleted\nPending\nFailed\nRejected\nError",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -182,6 +195,7 @@
    "fieldname": "currency",
    "fieldtype": "Data",
    "label": "Currency",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -206,18 +220,20 @@
   {
    "fieldname": "otp_expires_at",
    "fieldtype": "Datetime",
-   "label": "OTP Expires At"
+   "label": "OTP Expires At",
+   "read_only": 1
   },
   {
    "fieldname": "source_account",
    "fieldtype": "Data",
-   "label": "Source Account"
+   "label": "Source Account",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-08-15 19:50:10.609040",
+ "modified": "2026-08-19 13:23:46.028260",
  "modified_by": "Administrator",
  "module": "Integration",
  "name": "Bank Payment Request",
