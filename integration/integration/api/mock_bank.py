@@ -1,7 +1,6 @@
 import requests
 import frappe
 
-
 def get_bank_configuration():
     configuration = frappe.db.get_value(
         "Bank Configuration",
@@ -36,7 +35,6 @@ def get_bank_configuration():
 
     return configuration
 
-
 def get_mock_bank_headers(configuration):
     return {
         "Authorization": f"token {configuration.api_key}:{configuration.api_secret}",
@@ -44,8 +42,13 @@ def get_mock_bank_headers(configuration):
         "Accept": "application/json",
     }
 
-
-def initiate_payment(unique_id, beneficiary_account_number, amount, mode_of_payment, payment_status="COMPLETED"):
+def initiate_payment(
+    unique_id,
+    beneficiary_account_number,
+    amount,
+    mode_of_payment,
+    payment_status="INITIATED",
+):
     if not unique_id:
         frappe.throw("Payment unique ID is required.")
 
@@ -69,7 +72,10 @@ def initiate_payment(unique_id, beneficiary_account_number, amount, mode_of_paym
     configuration = get_bank_configuration()
     headers = get_mock_bank_headers(configuration)
 
-    url = f"{configuration.base_url.rstrip('/')}/api/method/mock_bank.api.initiate_payment"
+    url = (
+        f"{configuration.base_url.rstrip('/')}"
+        "/api/method/mock_bank.api.initiate_payment"
+    )
 
     payload = {
         "unique_id": unique_id,
@@ -80,7 +86,12 @@ def initiate_payment(unique_id, beneficiary_account_number, amount, mode_of_paym
     }
 
     try:
-        response = requests.post(url, json=payload, headers=headers, timeout=15)
+        response = requests.post(
+            url,
+            json=payload,
+            headers=headers,
+            timeout=15,
+        )
     except requests.RequestException:
         frappe.log_error(
             title="Mock Bank Connection Error",
@@ -88,18 +99,37 @@ def initiate_payment(unique_id, beneficiary_account_number, amount, mode_of_paym
         )
         frappe.throw("Unable to connect to Mock Bank.")
 
+    if not response.ok:
+        frappe.log_error(
+            title="Mock Bank Initiation Error",
+            message=(
+                f"HTTP Status: {response.status_code}\n"
+                f"Response: {response.text}"
+            ),
+        )
+        frappe.throw(
+            f"Mock Bank returned HTTP {response.status_code}."
+        )
+
     try:
         result = response.json()
     except ValueError:
         frappe.log_error(
-            title="Invalid Mock Bank Response",
+            title="Invalid Mock Bank Initiation Response",
             message=response.text,
         )
-        frappe.throw("Mock Bank returned an invalid response.")
+        frappe.throw("Mock Bank returned an invalid initiation response.")
 
     data = result.get("message")
     if data is None:
         data = result
+
+    if not isinstance(data, dict):
+        frappe.log_error(
+            title="Invalid Mock Bank Initiation Data",
+            message=frappe.as_json(data),
+        )
+        frappe.throw("Mock Bank returned invalid initiation data.")
 
     return {
         "http_status": response.status_code,
@@ -109,7 +139,6 @@ def initiate_payment(unique_id, beneficiary_account_number, amount, mode_of_paym
         "beneficiary_account": beneficiary_account_number,
     }
 
-
 def get_payment_status(unique_id):
     if not unique_id:
         frappe.throw("Payment unique ID is required.")
@@ -117,12 +146,22 @@ def get_payment_status(unique_id):
     configuration = get_bank_configuration()
     headers = get_mock_bank_headers(configuration)
 
-    url = f"{configuration.base_url.rstrip('/')}/api/method/mock_bank.api.get_payment_status"
+    url = (
+        f"{configuration.base_url.rstrip('/')}"
+        "/api/method/mock_bank.api.get_payment_status"
+    )
 
-    payload = {"unique_id": unique_id}
+    payload = {
+        "unique_id": unique_id,
+    }
 
     try:
-        response = requests.post(url, json=payload, headers=headers, timeout=15)
+        response = requests.post(
+            url,
+            json=payload,
+            headers=headers,
+            timeout=15,
+        )
     except requests.RequestException:
         frappe.log_error(
             title="Mock Bank Status Connection Error",
@@ -135,7 +174,10 @@ def get_payment_status(unique_id):
     except ValueError:
         frappe.log_error(
             title="Invalid Mock Bank Status Response",
-            message=f"HTTP Status: {response.status_code}\nResponse: {response.text}",
+            message=(
+                f"HTTP Status: {response.status_code}\n"
+                f"Response: {response.text}"
+            ),
         )
         frappe.throw("Mock Bank returned an invalid status response.")
 

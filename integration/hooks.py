@@ -256,3 +256,11 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+scheduler_events = {
+    "cron":{
+        "*/2 * * * *":
+        [
+            "integration.utils.scheduler.process_otp_verified_payments"
+        ]
+    }
+}
