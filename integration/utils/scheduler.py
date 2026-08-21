@@ -27,7 +27,7 @@ def expire_pending_otps():
                 request_data.name,
             )
 
-            if payment_request.otp_status != "Pending":
+            if payment_request.otp_status != "Pending" or payment_request.otp_status == "Verified":
                 continue
 
             if not payment_request.otp_expires_at:

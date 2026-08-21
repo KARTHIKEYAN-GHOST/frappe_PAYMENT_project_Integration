@@ -5,7 +5,7 @@ import frappe
 from frappe.utils import add_to_date, get_datetime, now_datetime
 
 OTP_LENGTH = 6
-OTP_VALIDITY_MINUTES = 1
+OTP_VALIDITY_MINUTES = 5
 MAX_OTP_ATTEMPTS = 5
 
 
